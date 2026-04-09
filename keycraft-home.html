@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KeyCraft — Gantungan Kunci Handmade Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FDFAF6;--dark:#1E1A14;--accent:#B5451B;--accent2:#8C3212;
+  --gold:#C9912A;--warm:#F5EFE6;--muted:#8A7D6E;--light:#EDE6DB;
+  --ff-display:'Cormorant Garamond',Georgia,serif;
+  --ff-body:'Jost','Segoe UI',sans-serif;
+}
+body{font-family:var(--ff-body);background:var(--bg);color:var(--dark);overflow-x:hidden}
+
+/* NAV */
+nav{
+  background:rgba(253,250,246,0.96);backdrop-filter:blur(12px);
+  padding:1rem 3.5rem;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(181,69,27,0.1);position:sticky;top:0;z-index:99;
+}
+.logo{font-family:var(--ff-display);font-size:1.9rem;font-weight:700;letter-spacing:1px;color:var(--dark);text-decoration:none}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.8rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.search-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:6px;transition:color 0.2s}
+.search-btn:hover{color:var(--accent)}
+.cart-btn{
+  display:flex;align-items:center;gap:8px;
+  background:var(--dark);color:#fff;border:none;
+  padding:0.55rem 1.3rem;border-radius:2rem;font-size:0.78rem;
+  font-family:var(--ff-body);font-weight:600;letter-spacing:0.5px;cursor:pointer;transition:background 0.2s;
+}
+.cart-btn:hover{background:var(--accent)}
+.badge{background:var(--accent);color:#fff;border-radius:50%;width:17px;height:17px;font-size:0.65rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* HERO */
+.hero{
+  min-height:90vh;display:grid;grid-template-columns:1.1fr 0.9fr;
+  align-items:center;padding:4rem 3.5rem;gap:3rem;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(181,69,27,0.08);color:var(--accent);
+  padding:5px 14px;border-radius:2rem;font-size:0.72rem;
+  font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.8rem;
+}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1{
+  font-family:var(--ff-display);font-size:clamp(3rem,5.5vw,5rem);
+  line-height:1.05;font-weight:600;margin-bottom:1.5rem;
+}
+.hero h1 .line2{color:var(--accent);display:block}
+.hero h1 .line3{display:block;font-style:italic}
+.hero-desc{
+  color:var(--muted);font-size:0.92rem;line-height:1.8;max-width:420px;
+  margin-bottom:2.5rem;font-weight:400;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:3rem}
+.btn-dark{
+  background:var(--dark);color:#fff;padding:0.8rem 1.8rem;border-radius:2rem;
+  font-size:0.82rem;font-weight:600;letter-spacing:0.5px;border:none;cursor:pointer;
+  font-family:var(--ff-body);transition:background 0.2s,transform 0.15s;text-decoration:none;display:inline-block;
+}
+.btn-dark:hover{background:var(--accent);transform:translateY(-1px)}
+.btn-outline{
+  background:transparent;color:var(--dark);padding:0.8rem 1.8rem;border-radius:2rem;
+  font-size:0.82rem;font-weight:600;letter-spacing:0.5px;cursor:pointer;
+  font-family:var(--ff-body);border:1.5px solid rgba(30,26,20,0.2);transition:all 0.2s;text-decoration:none;display:inline-block;
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-meta{display:flex;gap:2.5rem;padding-top:2rem;border-top:1px solid rgba(30,26,20,0.08)}
+.meta-item .num{font-family:var(--ff-display);font-size:2.1rem;font-weight:700}
+.meta-item .lbl{font-size:0.7rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+/* HERO CANVAS */
+.hero-right{display:flex;align-items:center;justify-content:center}
+.hero-canvas{
+  width:380px;height:430px;position:relative;
+  background:var(--warm);border-radius:32px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.hero-canvas::before{
+  content:'';position:absolute;width:300px;height:300px;border-radius:50%;
+  background:rgba(201,145,42,0.1);top:-60px;right:-60px;
+}
+.hero-canvas::after{
+  content:'';position:absolute;width:200px;height:200px;border-radius:50%;
+  background:rgba(181,69,27,0.06);bottom:-40px;left:-40px;
+}
+.keychain-display{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.kc-ring{
+  width:58px;height:58px;border-radius:50%;
+  border:6px solid var(--gold);position:relative;
+}
+.kc-ring::after{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:34px;height:34px;border-radius:50%;border:2px solid rgba(201,145,42,0.35);
+}
+.kc-chain{width:5px;height:42px;background:var(--gold);margin:0 auto;border-radius:3px}
+.kc-pendant{
+  width:115px;height:135px;background:var(--dark);
+  border-radius:50% 50% 46% 46%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(30,26,20,0.3);
+}
+.kc-pendant::before{content:'';position:absolute;inset:0;background:rgba(181,69,27,0.12)}
+.kc-icon{font-size:2.8rem;position:relative;z-index:1}
+.kc-text{color:rgba(255,255,255,0.8);font-size:0.58rem;letter-spacing:3px;text-transform:uppercase;position:relative;z-index:1;margin-top:5px;font-weight:600}
+.floating-tags{position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none}
+.ftag{
+  position:absolute;background:#fff;border-radius:20px;padding:6px 14px;
+  font-size:0.72rem;font-weight:600;color:var(--dark);
+  border:1px solid var(--light);white-space:nowrap;box-shadow:0 4px 12px rgba(30,26,20,0.08);
+}
+.ftag:nth-child(1){top:15%;left:2%}
+.ftag:nth-child(2){top:32%;right:2%}
+.ftag:nth-child(3){bottom:22%;left:4%}
+.ftag:nth-child(4){bottom:12%;right:4%}
+
+/* TICKER */
+.ticker{background:var(--dark);padding:13px 0;overflow:hidden}
+.ticker-inner{display:flex;animation:tick 22s linear infinite;white-space:nowrap}
+.tick-item{
+  color:rgba(255,255,255,0.4);font-size:0.72rem;letter-spacing:2px;
+  text-transform:uppercase;padding:0 2.5rem;display:flex;align-items:center;gap:1rem;
+}
+.tick-item b{color:var(--gold);font-style:italic;font-family:var(--ff-display);font-size:0.95rem;letter-spacing:0;text-transform:none;font-weight:400}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:5rem 3.5rem}
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.5rem}
+.sec-title{font-family:var(--ff-display);font-size:2.2rem;font-weight:600}
+.sec-link{font-size:0.75rem;color:var(--accent);text-decoration:none;letter-spacing:1px;font-weight:600;text-transform:uppercase;border-bottom:1px solid transparent;transition:border-color 0.2s}
+.sec-link:hover{border-color:var(--accent)}
+
+/* CATEGORIES */
+.cat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.cat-card{border-radius:16px;overflow:hidden;cursor:pointer;transition:transform 0.25s;border:1px solid var(--light)}
+.cat-card:hover{transform:translateY(-4px)}
+.cat-vis{height:190px;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.cat-card:nth-child(1) .cat-vis{background:#F5EEE3}
+.cat-card:nth-child(2) .cat-vis{background:#EDE5F5}
+.cat-card:nth-child(3) .cat-vis{background:#E5F0F5}
+.cat-card:nth-child(4) .cat-vis{background:#F0F5E5}
+.cat-info{padding:1rem;background:#fff;border-top:1px solid var(--light)}
+.cat-name{font-weight:600;font-size:0.9rem;margin-bottom:2px}
+.cat-sub{font-size:0.74rem;color:var(--muted)}
+
+/* PRODUCTS */
+.products-bg{background:#fff;padding:5rem 3.5rem}
+.prod-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+.prod-card{
+  border-radius:14px;border:1px solid var(--light);overflow:hidden;
+  cursor:pointer;transition:transform 0.25s,box-shadow 0.25s;background:var(--bg);
+}
+.prod-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(30,26,20,0.1)}
+.prod-vis{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative}
+.prod-card:nth-child(1) .prod-vis{background:#F7F0E7}
+.prod-card:nth-child(2) .prod-vis{background:#EEF0F7}
+.prod-card:nth-child(3) .prod-vis{background:#F7EEF5}
+.prod-card:nth-child(4) .prod-vis{background:#EEF7EF}
+.pil{
+  position:absolute;top:10px;left:10px;
+  background:var(--accent);color:#fff;font-size:0.65rem;font-weight:700;
+  padding:3px 10px;border-radius:20px;letter-spacing:0.5px;
+}
+.pil.gold{background:var(--gold)}
+.prod-body{padding:1rem}
+.p-brand{font-size:0.68rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.p-name{font-size:0.88rem;font-weight:600;line-height:1.35;margin-bottom:6px}
+.p-stars{color:var(--gold);font-size:0.72rem;letter-spacing:1px;margin-bottom:8px}
+.p-stars span{color:var(--muted);font-size:0.7rem;margin-left:4px}
+.p-price{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.p-price .now{font-family:var(--ff-display);font-size:1.15rem;font-weight:700}
+.p-price .was{font-size:0.78rem;color:var(--muted);text-decoration:line-through}
+.p-btn{
+  width:100%;background:var(--dark);color:#fff;border:none;padding:8px;
+  border-radius:8px;font-size:0.76rem;font-weight:600;letter-spacing:0.5px;
+  cursor:pointer;font-family:var(--ff-body);transition:background 0.2s;
+}
+.p-btn:hover{background:var(--accent)}
+
+/* STORY */
+.story-wrap{padding:0 3.5rem 5rem}
+.story{
+  border-radius:20px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;background:var(--dark);
+}
+.story-left{padding:4rem;display:flex;flex-direction:column;justify-content:center}
+.story-tag{color:var(--gold);font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:1rem;display:block}
+.story-title{font-family:var(--ff-display);font-size:2.3rem;color:#fff;line-height:1.2;margin-bottom:1rem}
+.story-title em{color:var(--gold);font-style:italic}
+.story-body{color:rgba(255,255,255,0.45);font-size:0.85rem;line-height:1.75;margin-bottom:2rem}
+.btn-gold{
+  display:inline-block;background:var(--gold);color:var(--dark);padding:0.72rem 1.8rem;
+  border-radius:2rem;font-size:0.8rem;font-weight:700;letter-spacing:0.5px;
+  border:none;cursor:pointer;font-family:var(--ff-body);transition:opacity 0.2s;text-decoration:none;
+}
+.btn-gold:hover{opacity:0.85}
+.story-right{background:var(--warm);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;gap:1.5rem}
+.story-icons{display:flex;gap:1.5rem;font-size:3.5rem}
+.story-caption{font-size:0.78rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:600;text-align:center}
+
+/* PERKS */
+.perks-section{background:var(--light);padding:4rem 3.5rem}
+.perks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.perk-card{background:#fff;border-radius:14px;padding:1.8rem;text-align:center;border:1px solid rgba(30,26,20,0.06)}
+.perk-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.perk-title{font-weight:700;font-size:0.9rem;margin-bottom:6px}
+.perk-desc{font-size:0.78rem;color:var(--muted);line-height:1.6}
+
+/* TESTIMONIALS */
+.testi-bg{background:var(--warm);padding:5rem 3.5rem}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.testi-card{background:#fff;border-radius:14px;padding:1.8rem;border:1px solid var(--light)}
+.t-stars{color:var(--gold);font-size:0.82rem;letter-spacing:2px;margin-bottom:1rem}
+.t-quote{font-size:0.84rem;line-height:1.75;color:var(--muted);margin-bottom:1.4rem}
+.t-author{display:flex;align-items:center;gap:10px}
+.t-ava{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;flex-shrink:0}
+.t-name{font-size:0.85rem;font-weight:600}
+.t-from{font-size:0.72rem;color:var(--muted)}
+
+/* NEWSLETTER */
+.nl-section{background:var(--dark);padding:4rem 3.5rem;text-align:center}
+.nl-title{font-family:var(--ff-display);font-size:2rem;color:#fff;margin-bottom:0.75rem}
+.nl-desc{color:rgba(255,255,255,0.4);font-size:0.85rem;margin-bottom:2rem}
+.nl-form{display:flex;gap:10px;max-width:420px;margin:0 auto}
+.nl-input{
+  flex:1;padding:0.75rem 1.2rem;border-radius:2rem;border:1px solid rgba(255,255,255,0.15);
+  background:rgba(255,255,255,0.07);color:#fff;font-size:0.85rem;font-family:var(--ff-body);
+  outline:none;transition:border-color 0.2s;
+}
+.nl-input::placeholder{color:rgba(255,255,255,0.3)}
+.nl-input:focus{border-color:var(--gold)}
+.nl-btn{
+  background:var(--gold);color:var(--dark);border:none;padding:0.75rem 1.5rem;
+  border-radius:2rem;font-size:0.82rem;font-weight:700;cursor:pointer;
+  font-family:var(--ff-body);white-space:nowrap;transition:opacity 0.2s;
+}
+.nl-btn:hover{opacity:0.88}
+
+/* FOOTER */
+footer{background:#141210;padding:4rem 3.5rem 2rem}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.f-logo{font-family:var(--ff-display);font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:1rem;display:block;text-decoration:none}
+.f-logo span{color:var(--accent)}
+.f-desc{font-size:0.8rem;color:rgba(255,255,255,0.35);line-height:1.7}
+.f-head{font-size:0.67rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:1.2rem;font-weight:600}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.f-links a{color:rgba(255,255,255,0.5);font-size:0.8rem;text-decoration:none;transition:color 0.2s}
+.f-links a:hover{color:var(--gold)}
+.footer-bot{
+  border-top:1px solid rgba(255,255,255,0.07);padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.f-copy{font-size:0.72rem;color:rgba(255,255,255,0.22)}
+.socials{display:flex;gap:8px}
+.soc{
+  width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;font-weight:700;color:rgba(255,255,255,0.35);
+  text-decoration:none;transition:all 0.2s;cursor:pointer;
+}
+.soc:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* BACK TO TOP */
+.back-top{
+  position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;
+  background:var(--dark);color:#fff;border:none;border-radius:50%;
+  font-size:1rem;cursor:pointer;z-index:88;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(30,26,20,0.2);transition:background 0.2s,transform 0.2s;
+}
+.back-top:hover{background:var(--accent);transform:translateY(-2px)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:3rem 1.5rem;min-height:auto;gap:2rem}
+  .hero-right{display:none}
+  .section,.products-bg,.testi-bg,.perks-section{padding:3.5rem 1.5rem}
+  .story-wrap{padding:0 1.5rem 3.5rem}
+  .cat-row{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .testi-grid{grid-template-columns:1fr}
+  .perks-grid{grid-template-columns:repeat(2,1fr)}
+  .story{grid-template-columns:1fr}
+  .story-right{display:none}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .nl-section{padding:3.5rem 1.5rem}
+  footer{padding:3rem 1.5rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">Key<span>Craft</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Beranda</a></li>
+    <li><a href="#">Koleksi</a></li>
+    <li><a href="#">Custom</a></li>
+    <li><a href="#">Hadiah</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="search-btn" title="Cari produk">🔍</button>
+    <button class="cart-btn" onclick="alert('Keranjang belanja Anda')">
+      🛍 Keranjang <span class="badge">2</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>Handcrafted in Indonesia</div>
+    <h1>
+      Gantungan Kunci
+      <span class="line2">Bercerita</span>
+      <span class="line3">Lewat Detail</span>
+    </h1>
+    <p class="hero-desc">Setiap gantungan kunci KeyCraft dibuat dengan tangan, menggunakan bahan pilihan — dari kulit asli, resin art, hingga logam ukir. Kecil tapi penuh makna.</p>
+    <div class="hero-actions">
+      <a href="#koleksi" class="btn-dark">Lihat Koleksi →</a>
+      <a href="#custom" class="btn-outline">Buat Custom</a>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-item"><div class="num">6.2k+</div><div class="lbl">Terjual</div></div>
+      <div class="meta-item"><div class="num">200+</div><div class="lbl">Desain</div></div>
+      <div class="meta-item"><div class="num">4.9★</div><div class="lbl">Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-canvas">
+      <div class="floating-tags">
+        <div class="ftag">🌿 Kulit Asli</div>
+        <div class="ftag">✨ Handmade</div>
+        <div class="ftag">🎁 Hadiah Unik</div>
+        <div class="ftag">⚙️ Custom Order</div>
+      </div>
+      <div class="keychain-display">
+        <div class="kc-ring"></div>
+        <div class="kc-chain"></div>
+        <div class="kc-pendant">
+          <div class="kc-icon">🗝</div>
+          <div class="kc-text">KeyCraft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="tick-item">Kulit Asli Premium · <b>Free Ongkir</b></span>
+    <span class="tick-item">Resin Art Handmade · <b>Custom Nama</b></span>
+    <span class="tick-item">Logam Ukir · <b>Garansi 1 Tahun</b></span>
+    <span class="tick-item">Akrilik Cetak · <b>Hadiah Siap Kirim</b></span>
+    <span class="tick-item">Kayu Ukir · <b>Ready Stock</b></span>
+    <span class="tick-item">Kulit Asli Premium · <b>Free Ongkir</b></span>
+    <span class="tick-item">Resin Art Handmade · <b>Custom Nama</b></span>
+    <span class="tick-item">Logam Ukir · <b>Garansi 1 Tahun</b></span>
+    <span class="tick-item">Akrilik Cetak · <b>Hadiah Siap Kirim</b></span>
+    <span class="tick-item">Kayu Ukir · <b>Ready Stock</b></span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" id="koleksi">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Kategori Pilihan</h2>
+    <a href="#" class="sec-link">Semua Kategori →</a>
+  </div>
+  <div class="cat-row">
+    <div class="cat-card" onclick="alert('Koleksi Kulit Asli')">
+      <div class="cat-vis">🟤</div>
+      <div class="cat-info"><div class="cat-name">Kulit Asli</div><div class="cat-sub">58 produk</div></div>
+    </div>
+    <div class="cat-card" onclick="alert('Koleksi Resin Art')">
+      <div class="cat-vis">💜</div>
+      <div class="cat-info"><div class="cat-name">Resin Art</div><div class="cat-sub">74 produk</div></div>
+    </div>
+    <div class="cat-card" onclick="alert('Koleksi Logam & Metal')">
+      <div class="cat-vis">⚙️</div>
+      <div class="cat-info"><div class="cat-name">Logam & Metal</div><div class="cat-sub">42 produk</div></div>
+    </div>
+    <div class="cat-card" onclick="alert('Custom & Personal Order')" id="custom">
+      <div class="cat-vis">✏️</div>
+      <div class="cat-info"><div class="cat-name">Custom & Personal</div><div class="cat-sub">Pesan sekarang</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-bg">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Produk Terlaris</h2>
+    <a href="#" class="sec-link">Lihat Semua →</a>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <div class="prod-vis">
+        <span class="pil">BARU</span>🗝
+      </div>
+      <div class="prod-body">
+        <div class="p-brand">KeyCraft Leather</div>
+        <div class="p-name">Gantungan Kulit Sapi Cognac Ukir Nama</div>
+        <div class="p-stars">★★★★★ <span>(143)</span></div>
+        <div class="p-price"><span class="now">Rp 85.000</span><span class="was">Rp 110.000</span></div>
+        <button class="p-btn" onclick="alert('Ditambahkan ke keranjang!')">+ Tambah ke Keranjang</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-vis">
+        <span class="pil gold">HITS</span>💎
+      </div>
+      <div class="prod-body">
+        <div class="p-brand">KeyCraft Resin</div>
+        <div class="p-name">Resin Galaxy Series — Biru Aurora</div>
+        <div class="p-stars">★★★★★ <span>(97)</span></div>
+        <div class="p-price"><span class="now">Rp 65.000</span></div>
+        <button class="p-btn" onclick="alert('Ditambahkan ke keranjang!')">+ Tambah ke Keranjang</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-vis">🔩</div>
+      <div class="prod-body">
+        <div class="p-brand">KeyCraft Metal</div>
+        <div class="p-name">Logam Engrave Monogram Gold Plated</div>
+        <div class="p-stars">★★★★☆ <span>(61)</span></div>
+        <div class="p-price"><span class="now">Rp 120.000</span><span class="was">Rp 150.000</span></div>
+        <button class="p-btn" onclick="alert('Ditambahkan ke keranjang!')">+ Tambah ke Keranjang</button>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-vis">
+        <span class="pil">-25%</span>🎀
+      </div>
+      <div class="prod-body">
+        <div class="p-brand">KeyCraft Gift</div>
+        <div class="p-name">Gift Box Set — Couple Keychain Matching</div>
+        <div class="p-stars">★★★★★ <span>(208)</span></div>
+        <div class="p-price"><span class="now">Rp 145.000</span><span class="was">Rp 195.000</span></div>
+        <button class="p-btn" onclick="alert('Ditambahkan ke keranjang!')">+ Tambah ke Keranjang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY BANNER -->
+<div class="story-wrap">
+  <div class="story">
+    <div class="story-left">
+      <span class="story-tag">✦ Kenapa KeyCraft?</span>
+      <h2 class="story-title">Dibuat dengan<br><em>Tangan & Hati</em></h2>
+      <p class="story-body">Kami percaya hal kecil bisa bermakna besar. Setiap gantungan kunci dikerjakan oleh pengrajin lokal Indonesia dengan bahan berkualitas tinggi. Dari desain hingga kemasan, semua dipikirkan dengan cermat.</p>
+      <a href="#" class="btn-gold">Kenali Kami →</a>
+    </div>
+    <div class="story-right">
+      <div class="story-icons">🗝 🧵 ✂️</div>
+      <div class="story-caption">Dibuat tangan, penuh cinta</div>
+    </div>
+  </div>
+</div>
+
+<!-- PERKS -->
+<section class="perks-section">
+  <div class="perks-grid">
+    <div class="perk-card">
+      <span class="perk-icon">🚚</span>
+      <div class="perk-title">Free Ongkir</div>
+      <div class="perk-desc">Gratis ongkos kirim ke seluruh Indonesia untuk pembelian di atas Rp 100.000</div>
+    </div>
+    <div class="perk-card">
+      <span class="perk-icon">🎁</span>
+      <div class="perk-title">Kemasan Premium</div>
+      <div class="perk-desc">Setiap produk dikemas dalam kotak hadiah eksklusif, siap langsung diberikan</div>
+    </div>
+    <div class="perk-card">
+      <span class="perk-icon">✏️</span>
+      <div class="perk-title">Custom Nama & Desain</div>
+      <div class="perk-desc">Personalisasi sesuai keinginan — nama, tanggal, foto, atau desain khusus</div>
+    </div>
+    <div class="perk-card">
+      <span class="perk-icon">🛡️</span>
+      <div class="perk-title">Garansi 1 Tahun</div>
+      <div class="perk-desc">Semua produk bergaransi kerusakan material selama satu tahun penuh</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-bg">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Ulasan Pelanggan</h2>
+    <a href="#" class="sec-link">Semua Ulasan →</a>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Hadiahkan ke suami waktu anniversary dan dia langsung suka banget! Kulitnya beneran premium, baunya enak, dan ukiran namanya rapi sekali. Beli lagi pastinya!"</p>
+      <div class="t-author">
+        <div class="t-ava" style="background:#B5451B">RA</div>
+        <div><div class="t-name">Rina Agustin</div><div class="t-from">Jakarta · Custom Leather</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Pesan resin galaxy untuk souvenir pernikahan 50 pcs — pelayanan cepat, packaging cantik, hasilnya konsisten semua. Semua tamu suka! Highly recommended."</p>
+      <div class="t-author">
+        <div class="t-ava" style="background:#8C3212">DP</div>
+        <div><div class="t-name">Dian Pratiwi</div><div class="t-from">Surabaya · Resin Galaxy</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-quote">"Couple keychain-nya lucu banget, matching sempurna buat pasangan. Gift box-nya juga mewah. Dikira beli di toko luar negeri, padahal made in Indonesia. Bangga!"</p>
+      <div class="t-author">
+        <div class="t-ava" style="background:#C9912A">FH</div>
+        <div><div class="t-name">Fajar Hidayat</div><div class="t-from">Bandung · Couple Set</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="nl-section">
+  <h2 class="nl-title">Dapatkan Inspirasi & Penawaran</h2>
+  <p class="nl-desc">Daftar newsletter dan jadilah yang pertama tahu koleksi baru & promo eksklusif.</p>
+  <div class="nl-form">
+    <input type="email" class="nl-input" placeholder="email@kamu.com">
+    <button class="nl-btn" onclick="alert('Terima kasih sudah mendaftar!')">Daftar →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="f-logo">Key<span>Craft</span></a>
+      <p class="f-desc">Gantungan kunci handmade premium dari pengrajin lokal Indonesia. Setiap produk dibuat dengan cinta, untuk momen yang tak terlupakan.</p>
+    </div>
+    <div>
+      <div class="f-head">Produk</div>
+      <ul class="f-links">
+        <li><a href="#">Kulit Asli</a></li>
+        <li><a href="#">Resin Art</a></li>
+        <li><a href="#">Logam Ukir</a></li>
+        <li><a href="#">Custom Order</a></li>
+        <li><a href="#">Gift Box</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Info</div>
+      <ul class="f-links">
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Cara Pesan</a></li>
+        <li><a href="#">Estimasi Waktu</a></li>
+        <li><a href="#">Garansi</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-head">Kontak</div>
+      <ul class="f-links">
+        <li><a href="#">halo@keycraft.id</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Tokopedia</a></li>
+        <li><a href="#">Shopee</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span class="f-copy">© 2026 KeyCraft Indonesia. Dibuat dengan ❤ oleh pengrajin lokal.</span>
+    <div class="socials">
+      <a class="soc" href="#">IG</a>
+      <a class="soc" href="#">TK</a>
+      <a class="soc" href="#">YT</a>
+      <a class="soc" href="#">WA</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Kembali ke atas">↑</button>
+
+</body>
+</html>
